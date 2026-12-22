@@ -32,9 +32,9 @@ const App = () => (
     <TooltipProvider>
       <Toaster />
       <Sonner />
+      <BrowserRouter>
       <AuthProvider>
         <TwilioProvider>
-        <BrowserRouter>
           <Routes>
             <Route path="/login" element={<Login />} />
             <Route path="/cadastro/:slug" element={<CadastroOferta />} />
@@ -58,9 +58,9 @@ const App = () => (
             <Route path="/chamadas" element={<ProtectedRoute><AppLayout><Chamadas /></AppLayout></ProtectedRoute>} />
             <Route path="*" element={<NotFound />} />
           </Routes>
-        </BrowserRouter>
         </TwilioProvider>
       </AuthProvider>
+      </BrowserRouter>
     </TooltipProvider>
   </QueryClientProvider>
 );
