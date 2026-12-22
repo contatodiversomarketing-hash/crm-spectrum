@@ -526,7 +526,7 @@ async function gerarRespostaComAudio(
       if (elevenResp.ok) {
         const audioBuffer = await elevenResp.arrayBuffer();
         const fileName = `voice-${Date.now()}-${Math.random().toString(36).slice(2, 6)}.mp3`;
-        const anonKey = Deno.env.get("SUPABASE_ANON_KEY") || Deno.env.get("SUPABASE_SERVICE_ROLE_KEY");
+        const anonKey = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY");
 
         const uploadResp = await fetch(`${Deno.env.get("SUPABASE_URL")}/storage/v1/object/audio/${fileName}`, {
           method: "POST",
@@ -579,7 +579,7 @@ async function gerarRespostaComTransferencia(
       if (elevenResp.ok) {
         const audioBuffer = await elevenResp.arrayBuffer();
         const fileName = `voice-${Date.now()}-${Math.random().toString(36).slice(2, 6)}.mp3`;
-        const anonKey = Deno.env.get("SUPABASE_ANON_KEY") || Deno.env.get("SUPABASE_SERVICE_ROLE_KEY");
+        const anonKey = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY");
 
         const uploadResp = await fetch(`${Deno.env.get("SUPABASE_URL")}/storage/v1/object/audio/${fileName}`, {
           method: "POST",
