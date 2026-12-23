@@ -113,6 +113,13 @@
       "when": 1797972313247,
       "tag": "0015_restringir_acesso_a_equipe",
       "breakpoints": true
+    },
+    {
+      "idx": 16,
+      "version": "7",
+      "when": 1798044510704,
+      "tag": "0016_neuroacesso_anexos_autorizados",
+      "breakpoints": true
     }
   ]
 }

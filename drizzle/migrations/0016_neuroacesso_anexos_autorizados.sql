@@ -1,0 +1,1 @@
+drop policy if exists "Envio de anexos NeuroAcesso" on storage.objects;
