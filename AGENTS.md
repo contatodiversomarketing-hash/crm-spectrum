@@ -1,4 +1,5 @@
 # Project rules
+- Public NeuroAcesso attachments use upload-only signed grants for server-generated unique paths with replacement disabled; do not restore direct anonymous storage writes, because visitors must not choose other people's objects.
 - Keep authentication context and its hook in the non-component auth-context module, re-exported for compatibility, so provider refreshes cannot recreate the context used by mounted consumers.
 - Public capture brand overrides are scoped to the offer page and restore the original favicon on exit; shared clinical identity must not change when a program's branding changes.
 - Ad capture links use a public validated edge function and a service-only atomic reservation of contact identity, storing each submission and attribution separately; existing CRM placement is preserved to avoid duplicate cards and lost work.

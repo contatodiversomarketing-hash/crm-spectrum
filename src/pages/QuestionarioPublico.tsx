@@ -64,9 +64,13 @@ export default function QuestionarioPublico() {
     setEnviando(true);
     const anexos: { nome: string; path: string }[] = [];
     for (const f of arquivos) {
-      const path = `respostas/${crypto.randomUUID()}-${f.name.replace(/[^\w.-]/g, "_")}`;
-      const { error } = await supabase.storage.from("neuroacesso").upload(path, f);
-      if (error) { toast.error(`Não foi possível enviar ${f.name}`); continue; }
+      const { data: autorizacao, error: authError } = await supabase.functions.invoke("neuroacesso-anexo", { body: { nome: f.name } });
+      if (authError || !autorizacao?.path || !autorizacao?.token) {
+        toast.error(`Não foi possível enviar ${f.name}`); setEnviando(false); return;
+      }
+      const { path, token } = autorizacao;
+      const { error } = await supabase.storage.from("neuroacesso").uploadToSignedUrl(path, token, f);
+      if (error) { toast.error(`Não foi possível enviar ${f.name}`); setEnviando(false); return; }
       anexos.push({ nome: f.name, path });
     }
     const { error } = await supabase.from("neuroacesso_respostas").insert({
