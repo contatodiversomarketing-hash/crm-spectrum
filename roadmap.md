@@ -1,5 +1,5 @@
 # Tasks
-- [ ] Verify and resolve only the three selected security groups: leaked passwords, open data access and file upload isolation.
+- [x] Resolve only the three selected security groups: leaked-password checking enabled; internal data/files restricted to assigned team; public questionnaire uses non-replaceable signed uploads. Scanner no longer detects selected findings; account without role denied, Auxiliar CRM/file operations and test Admin NeuroAcesso verified; two upload-isolation tests pass. Publish frontend update for the public questionnaire.
 - [x] Replace ad forms/spreadsheets with configurable public capture links; Consulta, NeuroAcesso and Endocannabis Academy configured with confirmed WhatsApp, anonymous submissions verified in signed-in team UI, phone deduplication and six tests pass. Publish latest app before using links in ads.
 - [ ] Connect spreadsheet registrations to calendar-only public booking — deferred by user; external contact identification is not to be changed now.
 - [x] Diagnose the newly published 17/11 11:00–12:30 slot rejected during team booking — saved and active, but rejected by the existing 14:00–19:00 booking rule.
